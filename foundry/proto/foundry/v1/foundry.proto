@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package foundry.v1;
+
+option go_package = "github.com/bazelment/hajime/foundry/proto/foundry/v1;foundryv1";
+
+// FoundryService demonstrates the default production service surface.
+service FoundryService {
+  // SayHello is the example business RPC.
+  rpc SayHello(SayHelloRequest) returns (SayHelloResponse) {}
+
+  // GetExperiment returns a feature flag evaluation for debugging experiments.
+  rpc GetExperiment(GetExperimentRequest) returns (GetExperimentResponse) {}
+
+  // GetRuntimeInfo returns the service instance metadata exposed by the admin UI.
+  rpc GetRuntimeInfo(GetRuntimeInfoRequest) returns (GetRuntimeInfoResponse) {}
+}
+
+message SayHelloRequest {
+  string name = 1;
+}
+
+message SayHelloResponse {
+  string message = 1;
+  bool experiment_enabled = 2;
+  string request_id = 3;
+}
+
+message GetExperimentRequest {
+  string flag_key = 1;
+  string targeting_key = 2;
+}
+
+message GetExperimentResponse {
+  string flag_key = 1;
+  bool enabled = 2;
+  string variant = 3;
+  string reason = 4;
+  string error_code = 5;
+  string error_message = 6;
+}
+
+message GetRuntimeInfoRequest {}
+
+message GetRuntimeInfoResponse {
+  string service_name = 1;
+  string version = 2;
+  string commit = 3;
+  string environment = 4;
+  string revision = 5;
+  string pod_name = 6;
+  string pod_namespace = 7;
+  repeated string debug_endpoints = 8;
+  map<string, string> labels = 9;
+}

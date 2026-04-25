@@ -1,0 +1,82 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: foundry
+  labels:
+    app.kubernetes.io/name: foundry
+    app.kubernetes.io/component: service
+    app.kubernetes.io/version: dev
+    foundry.dev/revision: stable
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: foundry
+      app.kubernetes.io/component: service
+      foundry.dev/revision: stable
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: foundry
+        app.kubernetes.io/component: service
+        app.kubernetes.io/version: dev
+        foundry.dev/revision: stable
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: /metrics
+    spec:
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: foundryd
+          image: ghcr.io/bazelment/hajime/foundry:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: grpc
+              containerPort: 50051
+            - name: http-debug
+              containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: foundry-config
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+          startupProbe:
+            grpc:
+              port: 50051
+              service: foundry.v1.FoundryService
+            failureThreshold: 20
+            periodSeconds: 3
+          readinessProbe:
+            grpc:
+              port: 50051
+              service: foundry.v1.FoundryService
+            periodSeconds: 5
+          livenessProbe:
+            grpc:
+              port: 50051
+              service: foundry.v1.FoundryService
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]

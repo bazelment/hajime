@@ -15,6 +15,10 @@
   - Go client and server
   - Rust client and server
   - Shared protobuf definitions with automatic code generation
+- **foundry/**: Production-style Go/Kubernetes service chassis
+  - gRPC service with health, reflection, channelz, and OpenFeature experiments
+  - JSON logs, Prometheus metrics, pprof, expvar, and zPage-style debugging
+  - Kubernetes Deployment, Service, ServiceMonitor, and canary examples
 - **Bazel configuration**: Pre-configured rules for Go (`rules_go`), Rust (`rules_rust`), and protobuf code generation
 
 ## Use Cases
@@ -22,4 +26,5 @@
 - Starting a polyglot microservices project
 - Learning how to structure multi-language Bazel workspaces
 - Understanding gRPC service implementations across different languages
+- Starting a Go service on Kubernetes with practical observability and debugging defaults
 - Evaluating Bazel for multi-language projects

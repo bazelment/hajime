@@ -1,0 +1,40 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "service",
+    srcs = ["service.go"],
+    importpath = "github.com/bazelment/hajime/foundry/internal/service",
+    visibility = ["//foundry:__subpackages__"],
+    deps = [
+        "//foundry/internal/config",
+        "//foundry/internal/feature",
+        "//foundry/internal/observability",
+        "//foundry/proto/foundry/v1:foundry_go_proto",
+        "@org_golang_google_grpc//codes",
+        "@org_golang_google_grpc//status",
+    ],
+)
+
+go_test(
+    name = "service_test",
+    srcs = [
+        "grpc_integration_test.go",
+        "service_test.go",
+    ],
+    embed = [":service"],
+    deps = [
+        "//foundry/internal/config",
+        "//foundry/internal/feature",
+        "//foundry/internal/observability",
+        "//foundry/proto/foundry/v1:foundry_go_proto",
+        "@org_golang_google_grpc//:grpc",
+        "@org_golang_google_grpc//credentials/insecure",
+        "@org_golang_google_grpc//health",
+        "@org_golang_google_grpc//health/grpc_health_v1",
+        "@org_golang_google_grpc//metadata",
+        "@org_golang_google_grpc//reflection",
+        "@org_golang_google_grpc//test/bufconn",
+        "@org_golang_google_grpc//codes",
+        "@org_golang_google_grpc//status",
+    ],
+)

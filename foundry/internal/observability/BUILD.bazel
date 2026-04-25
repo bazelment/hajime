@@ -1,0 +1,17 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "observability",
+    srcs = ["observability.go"],
+    importpath = "github.com/bazelment/hajime/foundry/internal/observability",
+    visibility = ["//foundry:__subpackages__"],
+    deps = [
+        "@com_github_grpc_ecosystem_go_grpc_middleware_providers_prometheus//:prometheus",
+        "@com_github_grpc_ecosystem_go_grpc_middleware_v2//interceptors",
+        "@com_github_grpc_ecosystem_go_grpc_middleware_v2//interceptors/logging",
+        "@com_github_prometheus_client_golang//prometheus",
+        "@com_github_prometheus_client_golang//prometheus/collectors",
+        "@org_golang_google_grpc//:grpc",
+        "@org_golang_google_grpc//metadata",
+    ],
+)
