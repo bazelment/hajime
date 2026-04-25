@@ -39,4 +39,3 @@ go_binary(
     embed = [":client_lib"],
     visibility = ["//visibility:public"],
 )
-

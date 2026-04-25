@@ -1,0 +1,39 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "greeter_lib",
+    srcs = ["main.go"],
+    importpath = "github.com/bazelment/hajime/scaffold/cmd/greeter",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//grpc_example/proto:greeter",
+        "//scaffold/greeterservice",
+        "//scaffold/internal/admin",
+        "//scaffold/internal/auth",
+        "//scaffold/internal/database",
+        "//scaffold/internal/errors",
+        "//scaffold/internal/featureflags",
+        "//scaffold/internal/logging",
+        "//scaffold/internal/observability",
+        "//scaffold/internal/ratelimit",
+        "//scaffold/internal/version",
+        "@com_github_grpc_ecosystem_go_grpc_middleware_v2//interceptors/recovery",
+        "@io_opentelemetry_go_contrib_instrumentation_google_golang_org_grpc_otelgrpc//:otelgrpc",
+        "@org_golang_google_grpc//:grpc",
+        "@org_golang_google_grpc//channelz/service",
+        "@org_golang_google_grpc//health",
+        "@org_golang_google_grpc//health/grpc_health_v1",
+        "@org_golang_google_grpc//reflection",
+    ],
+)
+
+go_binary(
+    name = "greeter",
+    embed = [":greeter_lib"],
+    visibility = ["//visibility:public"],
+    x_defs = {
+        "github.com/bazelment/hajime/scaffold/internal/version.Version": "{STABLE_VERSION}",
+        "github.com/bazelment/hajime/scaffold/internal/version.Commit": "{STABLE_GIT_COMMIT}",
+        "github.com/bazelment/hajime/scaffold/internal/version.BuildTime": "{BUILD_TIMESTAMP}",
+    },
+)

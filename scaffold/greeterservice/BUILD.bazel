@@ -1,0 +1,28 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "greeterservice",
+    srcs = ["service.go"],
+    importpath = "github.com/bazelment/hajime/scaffold/greeterservice",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//grpc_example/proto:greeter",
+        "//scaffold/internal/database/db",
+        "//scaffold/internal/errors",
+        "//scaffold/internal/logging",
+        "@com_github_jackc_pgx_v5//pgxpool",
+        "@com_github_open_feature_go_sdk//openfeature",
+    ],
+)
+
+go_test(
+    name = "greeterservice_test",
+    srcs = ["service_test.go"],
+    embed = [":greeterservice"],
+    deps = [
+        "//grpc_example/proto:greeter",
+        "@com_github_open_feature_go_sdk//openfeature",
+        "@org_golang_google_grpc//codes",
+        "@org_golang_google_grpc//status",
+    ],
+)

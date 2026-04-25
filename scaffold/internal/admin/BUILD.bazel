@@ -1,0 +1,13 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "admin",
+    srcs = ["admin.go"],
+    importpath = "github.com/bazelment/hajime/scaffold/internal/admin",
+    visibility = ["//scaffold:__subpackages__"],
+    deps = [
+        "//scaffold/internal/version",
+        "@com_github_prometheus_client_golang//prometheus",
+        "@com_github_prometheus_client_golang//prometheus/promhttp",
+    ],
+)
