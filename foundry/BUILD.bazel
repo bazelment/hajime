@@ -1,0 +1,5 @@
+alias(
+    name = "foundryd",
+    actual = "//foundry/cmd/foundryd:foundryd",
+    visibility = ["//visibility:public"],
+)

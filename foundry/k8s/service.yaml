@@ -1,0 +1,63 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: foundry
+  labels:
+    app.kubernetes.io/name: foundry
+    app.kubernetes.io/component: service
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: foundry
+    app.kubernetes.io/component: service
+  ports:
+    - name: grpc
+      port: 50051
+      targetPort: grpc
+    - name: http-debug
+      port: 8080
+      targetPort: http-debug
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: foundry-stable
+  labels:
+    app.kubernetes.io/name: foundry
+    app.kubernetes.io/component: service
+    foundry.dev/traffic: stable
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: foundry
+    app.kubernetes.io/component: service
+    foundry.dev/revision: stable
+  ports:
+    - name: grpc
+      port: 50051
+      targetPort: grpc
+    - name: http-debug
+      port: 8080
+      targetPort: http-debug
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: foundry-canary
+  labels:
+    app.kubernetes.io/name: foundry
+    app.kubernetes.io/component: service
+    foundry.dev/traffic: canary
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: foundry
+    app.kubernetes.io/component: service
+    foundry.dev/revision: canary
+  ports:
+    - name: grpc
+      port: 50051
+      targetPort: grpc
+    - name: http-debug
+      port: 8080
+      targetPort: http-debug
