@@ -1,0 +1,9 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "database",
+    srcs = ["database.go"],
+    importpath = "github.com/bazelment/hajime/scaffold/internal/database",
+    visibility = ["//scaffold:__subpackages__"],
+    deps = ["@com_github_jackc_pgx_v5//pgxpool"],
+)

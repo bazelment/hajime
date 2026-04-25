@@ -3,5 +3,6 @@ go 1.24
 use (
 	./starter
 	./grpc_example/go
+	./scaffold
 )
 

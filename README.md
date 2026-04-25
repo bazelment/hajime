@@ -11,6 +11,15 @@
 
 ## What's Included
 
+- **scaffold/**: Production-grade Go gRPC service reference implementation
+  - Structured logging (slog + JSON), request ID propagation
+  - OpenTelemetry metrics + traces with Prometheus exposition
+  - gRPC health checking, reflection, and channelz debugging
+  - Rate limiting, auth interceptor, structured error handling (google.rpc.Status)
+  - Feature flags via OpenFeature SDK
+  - PostgreSQL database access (pgx + sqlc), optional at runtime
+  - Build metadata injection via Bazel x_defs
+  - Kubernetes deployment manifests (health probes, HPA, graceful shutdown)
 - **grpc_example/**: Working gRPC service implementations
   - Go client and server
   - Rust client and server
@@ -19,6 +28,7 @@
 
 ## Use Cases
 
+- Building production-ready Go microservices on Kubernetes
 - Starting a polyglot microservices project
 - Learning how to structure multi-language Bazel workspaces
 - Understanding gRPC service implementations across different languages
